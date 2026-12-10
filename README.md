@@ -233,6 +233,17 @@ This configuration:
 - Mounts the project directory into `/app`, so source changes are reflected inside the container.
 - Uses a named Docker volume called `focus-timer-node_modules` to store dependencies separately from the project directory.
 
+The container runs as the non-root `node` user (UID 1000) and rebuilds `dist` from the mounted source when it starts, so generated files are owned by UID 1000 on the host.
+
+The `focus-timer-node_modules` volume is only populated from the image the first time it is created. If you change dependencies and rebuild the image, remove the volume so the new modules are copied in:
+
+```bash
+sudo docker rm -f focus-timer-dev
+sudo docker volume rm focus-timer-node_modules
+```
+
+Then create the container again with the `docker run` command above.
+
 #### Access the application
 
 Open the application in your browser:

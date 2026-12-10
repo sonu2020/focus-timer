@@ -40,7 +40,7 @@ function HomePage({ onStart }) {
           </svg>
 
           <h1 className="home__title">
-            Ready to accelerate your productivity?
+            Read to accelerate your productivity?
           </h1>
 
           <p className="home__subtitle">
